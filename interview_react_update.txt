@@ -1,0 +1,937 @@
+
+var,let,const :->
+
+var is allowed to re-declaring the same name ;
+It is possible to re-initializing the variable using var keyword.
+The scope of a variable which is declared with a var keyword is method
+
+Example 1:->
+var x = 10;  
+var x = 30;  // ✅ Re-declaration — allowed
+console.log(x);
+
+
+
+Example 2:->
+
+const test5=()=>{
+    var a=5;
+    console.log(a);
+    a=40;
+    console.log(a);
+    var a=400;       // allowed to re-declaring the same name
+    console.log(a);
+    a="abc";
+    console.log(a);
+    var a="hello";
+    console.log(a);
+  }
+
+ <button onClick={test5}>Test5</button> 
+
+
+
+===========================================================================================
+
+
+
+
+
+
+2>let is not allowed to re-declaring the same name;
+The scope of a variable which is declared with a let keyword is block
+It is possible to re-initializing the variable using let keyword.
+
+
+Example 1:->
+ const test4 = () =>{
+    let a=5;
+    console.log(a);
+    a=40;
+    console.log(a);
+    a=abc;
+    console.log(a);
+  //  let a=true;   // not allowed to re-declaring the same name;
+    console.log(a);
+    a=61.66;
+    console.log(a);
+
+  }
+
+
+ <button onClick={test4}>Test4</button> 
+
+Example 2:->
+let x = 10;
+let x = 30;  // ❌ Error: Identifier 'x' has already been declared
+
+
+Example 1:->
+let x = 10;
+x = 20;   // ✅ Re-initialization — allowed
+console.log(x); // 20
+
+
+ 
+
+const :->
+
+const is not allowed to re-declaring the same name;
+const variable is not to re-initialised.
+The scope of a variable which is declared with a const keyword is block
+
+  const test1 = () =>{
+    const i=5;
+    console.log(i);
+    i=5;           //const variable is not to re-initialised.
+    console.log(i);
+  }
+  <button onClick={test1}>Click me</button>
+
+
+
+ Example 2:->
+
+  const test3=()=>{
+    const i=5;
+    console.log(i);
+    const i=5;     //const is not allowed to redeclaring the same name;
+    console.log(i);
+  }
+
+<button onClick={test3}>Click me</button>
+
+
+============================================================================================
+
+ javascript arrays :->
+
+function App() {
+
+  const array1=[10,20,30];
+  const array2=[1.0,2.0,3.0];
+  const array3=["abc",'abc',"hello"];
+  const array4=["abc",10,'abc',"hello",400,true];
+}
+
+
+ return (
+    <>
+
+Array1:{array1}<br/>
+    Array2:{array2}<br/>
+     Array3:{array3}<br/>
+      Array4:{array4}<br/>
+      <hr/>
+      Array1:{array1.join(',')}<br/>
+      Array2:{array2.join(',')}<br/>
+      Array3:{array3.join(',')}<br/>
+      Array4:{array4.join(',')}<br/>
+      <hr/>
+       <hr/>
+      Array1:{array1.join('-')}<br/>
+      Array2:{array2.join('-')}<br/>
+      Array3:{array3.join('-')}<br/>
+      Array4:{array4.join('-')}<br/>
+      <hr/>
+
+   </>
+  );
+}
+export default App;
+
+============================================================================================
+
+json object :->
+
+//json
+
+
+function App() {
+
+  const student={
+    "firstName":"test",
+    "age":38,
+    "marks":[10,20,30]
+
+  };
+  const product={
+    "name":"laptop",
+    "price":40000
+  }
+}
+
+ return (
+    <>
+
+<h1>
+        Student:<br/>
+        First Name:{student.firstName}<br/>
+        age:{student.age}<br/>
+        marks:{student.marks}
+        
+      </h1>
+      <hr/>
+      <h1>
+        Product:<br/>
+        Name:{product.name}<br/>
+        price:{product.price}
+      </h1>
+      <hr/> 
+   </>
+  );
+}
+export default App;
+=======================================================================================================
+
+json array :->
+
+
+import logo from './logo.svg';
+import './App.css';
+
+function App() {
+ 
+
+ const students = [
+    {
+      firstName: "Test",
+      age: 38,
+      marks: [10, 20, 30]
+    },
+    {
+      firstName: "John",
+      age: 37,
+      marks: [20, 30, 40]
+    }
+  ];
+
+ return (
+    <>
+
+ 
+      {students.map(student => (
+        <div>
+          <h1>Student Details</h1>
+          <h2>First Name: {student.firstName}</h2>
+          <h2>Age: {student.age}</h2>
+          <h2>Marks: {student.marks.join(',')}</h2>
+          <hr />
+        </div>
+      ))}
+    </>
+  );
+}
+
+export default App;
+
+
+
+
+===================================================================================================
+
+events :->onClick,onChange,onSubmit :->
+
+event.preventDefault() :->
+
+ method prevents the default action that the browser would normally take when an event occurs.
+
+Example :->
+
+function App() {
+  const handleClick = (event) => {
+    event.preventDefault();
+    alert("Link click prevented!");
+  };
+
+  return (
+    <a href="https://google.com" onClick={handleClick}>
+      Click me
+    </a>
+  );
+}
+
+export default App;
+
+
+event.stopPropagation() :->
+
+stops the event from bubbling up to parent elements. This means the event won't trigger any event listeners on the 2nd level, 
+3rd level, or higher-level parent elements.
+
+
+Example:->
+
+import logo from './logo.svg';
+import './App.css';
+
+function App() {
+  const test1 = () =>{
+    alert("test1");
+  }
+  const test2 = (e) =>{
+    e.stopPropagation();
+    alert("test2");
+
+  }
+  return (
+    <div onClick={test1}>
+      <h1 onClick={test2}>React App</h1>
+    </div>
+   
+  );
+}
+
+export default App;
+
+
+
+==========================================================================================================
+
+
+javascript function through expression:->
+
+
+import logo from './logo.svg';
+import './App.css';
+
+function App() {
+
+  function test1(){
+    console.log("test1");
+    alert("i am from test1");
+    console.log(test2());
+  }
+
+  function test2()
+  {
+    console.log("test2");
+    alert("i am from test2");
+    test3();
+    console.log("------");
+    test3(2000);
+    console.log("------");
+    test3(2000,30000);
+    console.log("--------");
+    test3(2000,3000,4000);
+    return 1000;
+  }
+  function test3(a1,arg2,p1)
+  {
+    console.log("test3");
+    alert("i am from test3");
+    console.log(a1,arg2,p1);
+    return 10000;
+
+  }
+  return (
+ 
+
+    <button onClick={test1}>Click me</button>
+   
+  );
+}
+
+export default App;
+
+
+
+=========================================================================================================
+
+another to decalring above code using syntax of function :->
+
+import logo from './logo.svg';
+import './App.css';
+
+function App() {
+ 
+ const test1 = function(){
+    console.log("test1");
+    alert("i am from test1");
+    console.log(test2());
+  }
+  const test2 =function()
+  {
+    console.log("test2");
+    alert("i am from test2");
+    test3();
+    console.log("------");
+    test3(2000);
+    console.log("------");
+    test3(2000,30000);
+    console.log("--------");
+    test3(2000,3000,4000);
+    return 1000;
+  }
+  const test3 = function(a1,arg2,p1)
+  {
+    console.log("test3");
+    alert("i am from test3");
+    console.log(a1,arg2,p1);
+    return 10000;
+
+  }
+  return (
+ 
+
+    <button onClick={test1}>Click me</button>
+   
+  );
+}
+
+export default App;
+
+
+==========================================================================================================
+
+
+ decalring above javascript code using arrow function :->
+
+
+
+import logo from './logo.svg';
+import './App.css';
+
+function App() {
+
+ const test1 = () =>{
+    console.log("test1");
+    alert("i am from test1");
+    console.log(test2());
+  }
+  const test2 = () =>
+  {
+    console.log("test2");
+    alert("i am from test2");
+    test3();
+    console.log("------");
+    test3(2000);
+    console.log("------");
+    test3(2000,30000);
+    console.log("--------");
+    test3(2000,3000,4000);
+    return 1000;
+  }
+  const test3 = (a1,arg2,p1) =>
+  {
+    console.log("test3");
+    alert("i am from test3");
+    console.log(a1,arg2,p1);
+    return 10000;
+
+  }
+  return (
+ 
+
+    <button onClick={test1}>Click me</button>
+   
+  );
+}
+
+export default App;
+
+
+
+==========================================================================================================
+
+export,default,import :->
+
+
+hello.jsx:->
+
+
+export const f1 = () =>{
+    console.log("from f1");
+}
+
+export const f2 = () =>{
+    console.log('from f2');
+}
+export const f3 = () =>{
+    console.log("from f3");
+}
+export const v1="hello";
+
+export default f3;
+
+
+
+app.js:->
+
+import logo from './logo.svg';
+import './App.css';
+import f3, { f1, f2, v1 } from './components/Hello';
+
+function App() {
+  const test1 = () =>{
+    f2();
+    f1();
+    console.log(v1);
+    f3();
+  }
+  return (
+   <button onClick={test1}>Test1</button>
+  );
+}
+
+export default App;
+
+
+
+=======================================================================================
+
+ 
+ Component creation and usage :->
+
+
+1. Creating a new component and use the same in the App component (assume Student component) 
+
+Create components folder in the src folder. 
+
+Create Student.js inside components folder. 
+
+Student.js:->
+
+export default function Student(){ 
+    return (<h1>I am from the Student</h1>) 
+} 
+ 
+Then import into App.js and use it like the bellow 
+App.js: 
+import Student from './Student' 
+function App() { 
+  return (<Student />); 
+} 
+export default App; 
+ 
+ 
+ 
+2. Adding styles to new component 
+Create a file with a name as Student.css :->
+Student.css: 
+h1{ 
+    color: blue 
+} 
+ 
+
+Import the Student.css in the Student.js like the bellow 
+Student.js: 
+ 
+import './Student.css' 
+export default function Student(){ 
+    return (<h1>I am from the Student</h1>) 
+} 
+ 
+ 
+3. Repeat usage of new component :->
+
+Any component can be reused any number of times. Student component also can be reused any number of times. 
+
+App.js:->
+ 
+import './Student.css' 
+import Student from './Student' 
+function App() { 
+  return (<> 
+    <Student /> 
+    <Student /> 
+    <Student /> 
+  </>); 
+} 
+export default App; 
+ 
+ 
+4. Understanding the order of considering css files from Our component, App component and index.css 
+
+First preference to the css classes of Student.css:->
+
+2nd preference to the css classes of App.css :->
+
+3rd preference to the css classes of index.css :->
+
+5. 
+Creating multiple components and using multiple times 
+
+Lets create Product.js, Skill.js :->
+
+Product.js: ->
+
+export default function Product (){ 
+return (<h1>I am from the Product </h1>) 
+} 
+
+Skill.js: ->
+export default function Skill (){ 
+return (<h1>I am from the Skill </h1>) 
+} 
+
+Finally import both into App.js and use multiple times 
+
+App.js: ->
+
+import logo from './logo.svg'; 
+import './App.css'; 
+import index from './index' 
+import Student from './Student' 
+import Skill from './Skill' 
+import Product from './Product' 
+function App() { 
+return (<> 
+<Skill /> 
+<Student /> 
+<Product /> 
+<Product /> 
+<Student /> 
+<Skill /> 
+<Skill /> 
+</>); 
+} 
+export default App;
+
+
+====================================================================================================
+Topic 6: Essential React Hooks  :->
+
+1. useState :->
+
+useState is used to reflect the changes into presentation. 
+var, let type variable value changes are not reflecting to the presentation. 
+useState value changes reflecting to the presentation. 
+
+App.js:->
+ 
+import { useState } from "react"; 
+function App() { 
+  var i = 1; 
+  var [j, setJ] = useState(1); 
+   
+  const changeValues = () => { 
+    i = i + 1; 
+    setJ(j + 1) 
+  }   
+  return (<> 
+    i value: {i} <br /> 
+    j: {j} <br /> 
+    <button onClick={changeValues}>Change</button> 
+  </>); 
+} 
+export default App; 
+
+
+==============================================================================
+
+2. useEffect :->
+
+useEffect is used to execute a function while loading the component and also for the changes in the specified fields. 
+Mainly use to load the data from the external files, retrieve the data from the rest API. 
+
+
+App.js:->
+
+import logo from './logo.svg'; 
+import './App.css'; 
+import index from './index' 
+import { useEffect, useState } from 'react'; 
+function App() { 
+  var [j, setJ] = useState(1); 
+  useEffect(() =>{ 
+    setJ(200); 
+  }); 
+  return (<>    
+    j: {j} <br />    
+  </>); 
+} 
+export default App;
+
+
+
+
+=================================================================================================================
+
+3. useEffect for the changes :->
+
+2nd argument is taking array. Supply list of the fields which are effecting useEffect execution. 
+
+App.js:->
+
+import logo from './logo.svg'; 
+import './App.css'; 
+import index from './index' 
+import { useEffect, useState } from 'react'; 
+function App() { 
+  var [j, setJ] = useState(1); 
+  useEffect(() =>{ 
+    setJ(200); 
+  }, []); 
+  const changeValues = () => { 
+    setJ(j + 1) 
+  } 
+  return (<>    
+    j: {j} <br /> 
+    <button onClick={changeValues}>Change</button> 
+  </>); 
+} 
+export default App; 
+
+
+
+======================================================================================================
+
+ create json file 
+create Persons.json in the public folder 
+Person.json: 
+[ 
+    { 
+        "name": "John", 
+        "age": 30 
+    }, 
+    { 
+        "name": "Jane", 
+        "age": 25 
+    }, 
+    { 
+        "name": "Bob", 
+        "age": 35 
+    } 
+] 
+
+
+ access json file from the browser. 
+
+You can access from the web browser  
+
+http://localhost:3000/Person.json 
+
+load json file into the component :->
+
+ 
+const[persons, setPersons] = useState([]); 
+  useEffect(() =>{ 
+    fetch('Person.json') 
+    .then(res => res.json()) 
+    .then(data => setPersons(data)) 
+  }, []); 
+
+ 
+print json objects from loaded json file :->
+
+App.js:->
+
+ 
+import logo from './logo.svg'; 
+import './App.css'; 
+import index from './index' 
+import { useEffect, useState } from 'react'; 
+ 
+function App() { 
+  const[persons, setPersons] = useState([]); 
+
+  useEffect(() =>{ 
+    fetch('Person.json') 
+    .then(res => res.json()) 
+    .then(data => setPersons(data)) 
+  }, []); 
+
+  return (
+<>    
+    { 
+      persons.map(person =><h1>Name:{person.name}, Age:{person.age}</h1>) 
+    } 
+  </>
+); 
+} 
+export default App;
+
+
+
+=====================================================================================================
+
+Form fields:->
+
+
+ Component with text, password, textarea and select 
+ 
+import { useState } from "react"; 
+function App() { 
+  const [firstName, setFirstName] = useState(''); 
+  const [password, setPassword] = useState(''); 
+  const [address, setAddress] = useState(''); 
+  const [education, setEducation] = useState(); 
+  const printData = () => { 
+    console.log(firstName); 
+    console.log(password); 
+    console.log(address); 
+    console.log(education); 
+  } 
+  return (<> 
+          First Name : <input type='text'  
+                              value={firstName} 
+                              placeholder='Enter your name' 
+                              onChange={(e) => setFirstName(e.target.value)} /> 
+          <br /> 
+          Password : <input type='password' 
+                            value={password} 
+                            placeholder='Enter your password' 
+                            onChange={(e) => setPassword(e.target.value)} /> 
+          <br /> 
+          Address : <textarea value={address} 
+                              placeholder='Enter your address' 
+                              onChange={(e) => setAddress(e.target.value)} /> 
+          <br /> 
+          Education :  
+          <select value={education} 
+                  onChange={(e) => setEducation(e.target.value)}> 
+                  <option value=''>Select</option> 
+                  <option value='B.Tech'>B.Tech</option> 
+                  <option value='M.Tech'>M.Tech</option> 
+                  <option value='B.A'>B.A</option> 
+                  <option value='M.A'>M.A</option> 
+          </select> 
+           <br /> 
+          <button onClick={printData}  
+                  type='button'>Click me</button> 
+      </>) 
+} 
+ 
+export default App; 
+ 
+ 
+12. Reading form data into json object 
+ 
+import { useState } from "react"; 
+function App() { 
+  const [firstName, setFirstName] = useState(''); 
+  const [password, setPassword] = useState(''); 
+  const [address, setAddress] = useState(''); 
+  const [education, setEducation] = useState(); 
+  const printData = () => { 
+    const person = { 
+      firstName, 
+      password, 
+      address, 
+      education 
+    } 
+    console.log(person); 
+  } 
+  return (<> 
+          First Name : <input type='text'  
+                              value={firstName} 
+                              placeholder='Enter your name' 
+                              onChange={(e) => setFirstName(e.target.value)} /> 
+          <br /> 
+          Password : <input type='password' 
+                            value={password} 
+                            placeholder='Enter your password' 
+                            onChange={(e) => setPassword(e.target.value)} /> 
+          <br /> 
+          Address : <textarea value={address} 
+                              placeholder='Enter your address' 
+                              onChange={(e) => setAddress(e.target.value)} /> 
+          <br /> 
+          Education :  
+          <select value={education} 
+                  onChange={(e) => setEducation(e.target.value)}> 
+                  <option value=''>Select</option> 
+                  <option value='B.Tech'>B.Tech</option> 
+                  <option value='M.Tech'>M.Tech</option> 
+                  <option value='B.A'>B.A</option> 
+                  <option value='M.A'>M.A</option> 
+          </select> 
+           <br /> 
+          <button onClick={printData}  
+                  type='button'>Click me</button> 
+      </>) 
+} 
+export default App; 
+ 
+ 
+13. Component with a simple signup form 
+ 
+ 
+import { useState } from "react"; 
+ 
+function App() { 
+ 
+  const [firstName, setFirstName] = useState(''); 
+  const [email, setEmail] = useState(''); 
+  const [password, setPassword] = useState(''); 
+ 
+  const printData = () => { 
+    const person = { 
+      firstName, 
+      email, 
+      password 
+    } 
+    console.log(person); 
+  } 
+ 
+  return (<> 
+          First Name : <input type='text'  
+                              value={firstName} 
+                              placeholder='Enter your name' 
+                              onChange={(e) => setFirstName(e.target.value)} /> 
+          <br /> 
+          Email : <input type='email' 
+                         value={email} 
+                         placeholder='Enter your email' 
+                         onChange={(e) => setEmail(e.target.value)} /> 
+          <br /> 
+          Password : <input type='password' 
+                            value={password} 
+                            placeholder='Enter your password' 
+                            onChange={(e) => setPassword(e.target.value)} /> 
+           
+           <br /> 
+          <button onClick={printData}  
+                  type='button'>Click me</button> 
+      </>) 
+} 
+export default App; 
+ 
+ 
+14. Component with a simple login form 
+ 
+import { useState } from "react"; 
+function App() {   
+  const [email, setEmail] = useState(''); 
+  const [password, setPassword] = useState('');   
+  const printData = () => { 
+    const person = {       
+ 
+      email, 
+      password 
+    } 
+    console.log(person); 
+  } 
+  return (<> 
+           
+          Email : <input type='email' 
+                         value={email} 
+                         placeholder='Enter your email' 
+                         onChange={(e) => setEmail(e.target.value)} /> 
+          <br /> 
+          Password : <input type='password' 
+                            value={password} 
+                            placeholder='Enter your password' 
+                            onChange={(e) => setPassword(e.target.value)} /> 
+           
+           <br /> 
+          <button onClick={printData}  
+                  type='button'>Click me</button> 
+      </>) 
+} 
+export default App; 
+
+
+
+
+
+
+
+
+
+
+
+
+
+

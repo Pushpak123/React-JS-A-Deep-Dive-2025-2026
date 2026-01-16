@@ -1,0 +1,24 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Snapshot test 1`] = `
+<DocumentFragment>
+  <div>
+    <h1
+      data-testid="cnt"
+    >
+      0
+    </h1>
+    <button
+      data-testid="btn"
+    >
+      Increment
+    </button>
+    <hr />
+    <input
+      data-testid="input"
+      type="text"
+      value="10"
+    />
+  </div>
+</DocumentFragment>
+`;
